@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏗️ Construction Management System</h1>
+            <div class="header-actions">
+                <select id="projectSelect" class="project-select">
+                    <option value="">Select a Project</option>
+                </select>
+                <button id="newProjectBtn" class="btn btn-primary">+ New Project</button>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+            <button class="tab-btn" data-tab="materials">Materials</button>
+            <button class="tab-btn" data-tab="labour">Labour</button>
+            <button class="tab-btn" data-tab="payments">Payments</button>
+            <button class="tab-btn" data-tab="expenses">Expenses</button>
+            <button class="tab-btn" data-tab="logs">Work Logs</button>
+            <button class="tab-btn" data-tab="weekly-reports">Weekly Reports</button>
+            <button class="tab-btn" data-tab="reports">Reports</button>
+            <button class="tab-btn" data-tab="reminders">Reminders</button>
+        </nav>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>Project Summary</h3>
+                    <div id="projectSummary" class="summary-content">
+                        <p>Select a project to view summary</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Quick Stats</h3>
+                    <div id="quickStats" class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Materials Cost</span>
+                            <span class="stat-value" id="totalMaterials">₹0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Labour Cost</span>
+                            <span class="stat-value" id="totalLabour">₹0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Payments</span>
+                            <span class="stat-value" id="totalPayments">₹0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Profit/Loss</span>
+                            <span class="stat-value" id="profitLoss">₹0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>All Projects Overview</h3>
+                <div id="allProjectsTable"></div>
+            </div>
+        </div>
+
+        <!-- Materials Tab -->
+        <div id="materials" class="tab-content">
+            <div class="section-header">
+                <h2>Materials Tracking</h2>
+                <button id="addMaterialBtn" class="btn btn-primary">+ Add Material</button>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="materialSearch" placeholder="Search materials..." class="search-input">
+            </div>
+            <div id="materialsTable" class="data-table"></div>
+        </div>
+
+        <!-- Labour Tab -->
+        <div id="labour" class="tab-content">
+            <div class="section-header">
+                <h2>Labour Cost Tracking</h2>
+                <button id="addLabourBtn" class="btn btn-primary">+ Add Labour Entry</button>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="labourSearch" placeholder="Search labour entries..." class="search-input">
+            </div>
+            <div id="labourTable" class="data-table"></div>
+        </div>
+
+        <!-- Payments Tab -->
+        <div id="payments" class="tab-content">
+            <div class="section-header">
+                <h2>Payment Tracking</h2>
+                <button id="addPaymentBtn" class="btn btn-primary">+ Add Payment</button>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="paymentSearch" placeholder="Search payments..." class="search-input">
+            </div>
+            <div id="paymentsTable" class="data-table"></div>
+        </div>
+
+        <!-- Expenses Tab -->
+        <div id="expenses" class="tab-content">
+            <div class="section-header">
+                <h2>Food & Transport Expenses</h2>
+                <button id="addExpenseBtn" class="btn btn-primary">+ Add Expense</button>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="expenseSearch" placeholder="Search expenses..." class="search-input">
+            </div>
+            <div id="expensesTable" class="data-table"></div>
+        </div>
+
+        <!-- Work Logs Tab -->
+        <div id="logs" class="tab-content">
+            <div class="section-header">
+                <h2>Daily / Weekly Work Logs</h2>
+                <button id="addLogBtn" class="btn btn-primary">+ Add Work Log</button>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="logSearch" placeholder="Search logs..." class="search-input">
+            </div>
+            <div id="logsTable" class="data-table"></div>
+        </div>
+
+        <!-- Weekly Reports Tab -->
+        <div id="weekly-reports" class="tab-content">
+            <div class="section-header">
+                <h2>Weekly Reports</h2>
+                <div>
+                    <label>Week Start Date:</label>
+                    <input type="date" id="weekStartDate" style="margin-right: 10px;">
+                    <label>Week End Date:</label>
+                    <input type="date" id="weekEndDate" style="margin-right: 10px;">
+                    <button id="generateWeeklyReportBtn" class="btn btn-primary">Generate Report</button>
+                </div>
+            </div>
+            <div id="weeklyReportContent" class="reports-content"></div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports" class="tab-content">
+            <div class="section-header">
+                <h2>Reports & Invoices</h2>
+                <div>
+                    <button id="generateReportBtn" class="btn btn-secondary">Generate Report</button>
+                    <button id="generateInvoiceBtn" class="btn btn-secondary">Generate Invoice</button>
+                    <button id="exportDataBtn" class="btn btn-secondary">Export Data</button>
+                </div>
+            </div>
+            <div id="reportsContent" class="reports-content"></div>
+        </div>
+
+        <!-- Reminders Tab -->
+        <div id="reminders" class="tab-content">
+            <div class="section-header">
+                <h2>Reminders</h2>
+                <button id="addReminderBtn" class="btn btn-primary">+ Add Reminder</button>
+            </div>
+            <div id="remindersList" class="reminders-list"></div>
+        </div>
+
+    <!-- Reminder Modal -->
+    <div id="reminderModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="reminderModalTitle">Add Reminder</h2>
+            <form id="reminderForm">
+                <input type="hidden" id="reminderId">
+                <div class="form-group">
+                    <label>Reminder Type *</label>
+                    <select id="reminderType" required>
+                        <option value="payment">Payment Due</option>
+                        <option value="milestone">Project Milestone</option>
+                        <option value="material">Material Order</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Title *</label>
+                    <input type="text" id="reminderTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="reminderDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Due Date *</label>
+                    <input type="date" id="reminderDueDate" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('reminderModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="projectModalTitle">New Project</h2>
+            <form id="projectForm">
+                <input type="hidden" id="projectId">
+                <div class="form-group">
+                    <label>Project Name *</label>
+                    <input type="text" id="projectName" required>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" id="projectAddress">
+                </div>
+                <div class="form-group">
+                    <label>Owner Name *</label>
+                    <input type="text" id="ownerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Start Date</label>
+                    <input type="date" id="startDate">
+                </div>
+                <div class="form-group">
+                    <label>Plot/Build Area (sqft) *</label>
+                    <input type="number" id="projectSqft" step="1" min="1" placeholder="Enter total sqft (e.g., 1200)" required>
+                    <small style="color: #666;">1 chandara = 100 sqft</small>
+                </div>
+                <div class="form-group">
+                    <label>Floors *</label>
+                    <select id="projectFloors" required>
+                        <option value="G">G (Ground only)</option>
+                        <option value="G+1">G + 1</option>
+                        <option value="G+2">G + 2</option>
+                    </select>
+                    <small style="color: #666;">Used to auto-estimate cost</small>
+                </div>
+                <div class="form-group">
+                    <label>Agreed Amount with Owner (₹)</label>
+                    <input type="number" id="agreedAmount" step="0.01" placeholder="Mutual agreement amount">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="projectStatus">
+                        <option value="active">Active</option>
+                        <option value="completed">Completed</option>
+                        <option value="on-hold">On Hold</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('projectModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="materialModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="materialModalTitle">Add Material</h2>
+            <form id="materialForm">
+                <input type="hidden" id="materialId">
+                <div class="form-group">
+                    <label>Material Name *</label>
+                    <input type="text" id="materialName" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Quantity *</label>
+                        <input type="number" id="materialQuantity" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Unit *</label>
+                        <input type="text" id="materialUnit" placeholder="kg, m, pcs" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Unit Price (₹) *</label>
+                    <input type="number" id="materialUnitPrice" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Supplier</label>
+                    <input type="text" id="materialSupplier">
+                </div>
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" id="materialDate" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('materialModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="labourModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="labourModalTitle">Add Labour Entry</h2>
+            <form id="labourForm">
+                <input type="hidden" id="labourId">
+                <div class="form-group">
+                    <label>Worker Name *</label>
+                    <input type="text" id="workerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Labour Type *</label>
+                    <select id="labourType" required>
+                        <option value="">Select Type</option>
+                        <option value="mason">Mason (₹1100/day)</option>
+                        <option value="helper">Helper (₹700/day)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Work Description</label>
+                    <textarea id="workDescription" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Days *</label>
+                        <input type="number" id="labourDays" step="0.5" min="0" placeholder="e.g., 1, 0.5, 1.5" required>
+                        <small style="color: #666;">Half day = 0.5, Full day = 1</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Rate per Day (₹) *</label>
+                        <input type="number" id="ratePerDay" step="0.01" required>
+                        <small style="color: #666;">Auto-filled based on type</small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" id="labourDate" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('labourModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="paymentModalTitle">Add Payment</h2>
+            <form id="paymentForm">
+                <input type="hidden" id="paymentId">
+                <div class="form-group">
+                    <label>Payment Type *</label>
+                    <select id="paymentType" required>
+                        <option value="from_owner">From Owner to Dad</option>
+                        <option value="to_labour">From Dad to Labour (Weekly Payment)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Amount (₹) *</label>
+                    <input type="number" id="paymentAmount" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" id="paymentDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="paymentMethod">
+                        <option value="">Select method</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Cheque">Cheque</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="paymentDescription" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('paymentModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Expense Modal -->
+    <div id="expenseModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="expenseModalTitle">Add Expense</h2>
+            <form id="expenseForm">
+                <input type="hidden" id="expenseId">
+                <div class="form-group">
+                    <label>Expense Type *</label>
+                    <select id="expenseType" required>
+                        <option value="">Select Type</option>
+                        <option value="food">Food</option>
+                        <option value="transport">Transport</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Amount (₹) *</label>
+                    <input type="number" id="expenseAmount" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" id="expenseDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="expenseDescription" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('expenseModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Work Log Modal -->
+    <div id="logModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="logModalTitle">Add Work Log</h2>
+            <form id="logForm">
+                <input type="hidden" id="logId">
+                <div class="form-group">
+                    <label>Type *</label>
+                    <select id="logPeriod" required>
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" id="logDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Work Done *</label>
+                    <textarea id="logNote" rows="4" placeholder="What work was done?" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('logModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/projects.js"></script>
+    <script src="js/materials.js"></script>
+    <script src="js/labour.js"></script>
+    <script src="js/payments.js"></script>
+    <script src="js/expenses.js"></script>
+    <script src="js/logs.js"></script>
+    <script src="js/weekly-reports.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/reminders.js"></script>
+</body>
+</html>
+
